@@ -102,12 +102,7 @@ Abrir `sql/script_bd.sql` en SSMS y ejecutarlo completo con F5 (crea la base `Ve
 
 ### Paso 3. Configurar las credenciales
 El usuario y la clave por defecto están en `src/main/java/com/isil/ventas/dao/Conexion.java` (`sa` / `TuClave123`).
-Cambiar la clave por la propia, o definir las variables de entorno `DB_URL`, `DB_USER` y `DB_PASS`
-(en IntelliJ: *Run > Edit Configurations > Environment variables*).
-
-Si se usa una instancia con nombre (por ejemplo `SQLEXPRESS`) sin fijar el puerto 1433, la URL puede ser:
-`jdbc:sqlserver://localhost;instanceName=SQLEXPRESS;databaseName=VentasISIL;encrypt=true;trustServerCertificate=true`
-(requiere el servicio *SQL Server Browser* iniciado).
+Cambiar la clave por la propia.
 
 ### Paso 4. Abrir y ejecutar en IntelliJ IDEA
 1. *File > Open* y seleccionar la carpeta del proyecto (detecta `pom.xml`). Elegir **Trust Project**.
@@ -116,22 +111,11 @@ Si se usa una instancia con nombre (por ejemplo `SQLEXPRESS`) sin fijar el puert
 4. Abrir `src/main/java/com/isil/ventas/Main.java` y presionar el triángulo verde junto a `main` > **Run 'Main.main()'**.
 5. Usar el menú en la consola escribiendo el número de la opción.
 
-### Errores frecuentes
-| Mensaje | Causa y solución |
-|---|---|
-| `Connection refused ... puerto 1433` | TCP/IP desactivado o sin puerto fijo. Repetir el Paso 1 (1.2 a 1.4). |
-| `Login failed for user 'sa'` | Clave incorrecta, `sa` deshabilitado o falta el modo mixto. Revisar 1.5 y `Conexion.java`. |
-| `Cannot open database "VentasISIL"` | No se ejecutó `sql/script_bd.sql`. Hacer el Paso 2. |
-| `Project JDK is not defined` | Configurar un JDK 17+ en IntelliJ (*File > Project Structure > SDK*). |
-
 ## Flujo de uso sugerido
 1. Opción 4: ver productos de ejemplo.
 2. Opción 1: registrar un cliente.
 3. Opción 7: registrar una venta (se calcula subtotal, IGV 18 % y total; el stock se descuenta).
 4. Opciones 8 y 9: ver ventas y reporte.
-
-## Evidencia de funcionamiento
-Capturas de pantalla en la carpeta `capturas/` (agregar antes de entregar).
 
 ## Video de exposición
 YouTube: **PEGAR_AQUI_EL_ENLACE_DEL_VIDEO** (exposición con cámaras encendidas)
