@@ -1,0 +1,172 @@
+﻿Conexión con la base de datos: OK
+
+========== SISTEMA DE VENTAS (ISIL - POO) ==========
+ CLIENTES    1. Registrar     2. Listar      3. Buscar
+ PRODUCTOS   4. Registrar     5. Listar      6. Buscar
+             7. Stock bajo    8. Actualizar precio y stock
+ VENTAS      9. Registrar    10. Listar     11. Ver detalle
+ REPORTES   12. Inventario   13. Más vendidos
+             0. Salir
+Elige una opción: 1
+DNI (8 dígitos): 45678912
+Nombre completo: carlos mendoza
+Correo electrónico: carlos.mendoza@correo.com
+Cliente registrado correctamente.
+
+========== SISTEMA DE VENTAS (ISIL - POO) ==========
+ CLIENTES    1. Registrar     2. Listar      3. Buscar
+ PRODUCTOS   4. Registrar     5. Listar      6. Buscar
+             7. Stock bajo    8. Actualizar precio y stock
+ VENTAS      9. Registrar    10. Listar     11. Ver detalle
+ REPORTES   12. Inventario   13. Más vendidos
+             0. Salir
+Elige una opción: 2
+Cliente #1 | Ana Torres | ana.torres@correo.com | DNI: 12345678
+Cliente #3 | Carlos Mendoza | carlos.mendoza@correo.com | DNI: 45678912
+Cliente #2 | Luis Rojas | luis.rojas@correo.com | DNI: 87654321
+
+========== SISTEMA DE VENTAS (ISIL - POO) ==========
+ CLIENTES    1. Registrar     2. Listar      3. Buscar
+ PRODUCTOS   4. Registrar     5. Listar      6. Buscar
+             7. Stock bajo    8. Actualizar precio y stock
+ VENTAS      9. Registrar    10. Listar     11. Ver detalle
+ REPORTES   12. Inventario   13. Más vendidos
+             0. Salir
+Elige una opción: 3
+Nombre o DNI a buscar: carlos
+Cliente #3 | Carlos Mendoza | carlos.mendoza@correo.com | DNI: 45678912
+
+========== SISTEMA DE VENTAS (ISIL - POO) ==========
+ CLIENTES    1. Registrar     2. Listar      3. Buscar
+ PRODUCTOS   4. Registrar     5. Listar      6. Buscar
+             7. Stock bajo    8. Actualizar precio y stock
+ VENTAS      9. Registrar    10. Listar     11. Ver detalle
+ REPORTES   12. Inventario   13. Más vendidos
+             0. Salir
+Elige una opción: 5
+Ordenar por (1 = nombre, 2 = precio): 2
+#3 | Leche deslactosada 1L    | S/     5.20 | precio final S/     3.64 | stock  40 | PERECIBLE (vence 2026-12-21)
+#1 | Arroz integral 1kg       | S/     6.50 | precio final S/     6.50 | stock  50 | NORMAL
+#4 | Yogurt natural 1L        | S/     7.80 | precio final S/     7.80 | stock  30 | PERECIBLE (vence 2027-01-05)
+#2 | Aceite de oliva 500ml    | S/    28.90 | precio final S/    28.90 | stock  20 | NORMAL
+
+========== SISTEMA DE VENTAS (ISIL - POO) ==========
+ CLIENTES    1. Registrar     2. Listar      3. Buscar
+ PRODUCTOS   4. Registrar     5. Listar      6. Buscar
+             7. Stock bajo    8. Actualizar precio y stock
+ VENTAS      9. Registrar    10. Listar     11. Ver detalle
+ REPORTES   12. Inventario   13. Más vendidos
+             0. Salir
+Elige una opción: 6
+Texto a buscar: leche
+#3 | Leche deslactosada 1L    | S/     5.20 | precio final S/     3.64 | stock  40 | PERECIBLE (vence 2026-12-21)
+
+========== SISTEMA DE VENTAS (ISIL - POO) ==========
+ CLIENTES    1. Registrar     2. Listar      3. Buscar
+ PRODUCTOS   4. Registrar     5. Listar      6. Buscar
+             7. Stock bajo    8. Actualizar precio y stock
+ VENTAS      9. Registrar    10. Listar     11. Ver detalle
+ REPORTES   12. Inventario   13. Más vendidos
+             0. Salir
+Elige una opción: 7
+Mostrar productos con stock menor o igual a: 30
+#2 | Aceite de oliva 500ml    | S/    28.90 | precio final S/    28.90 | stock  20 | NORMAL
+#4 | Yogurt natural 1L        | S/     7.80 | precio final S/     7.80 | stock  30 | PERECIBLE (vence 2027-01-05)
+
+========== SISTEMA DE VENTAS (ISIL - POO) ==========
+ CLIENTES    1. Registrar     2. Listar      3. Buscar
+ PRODUCTOS   4. Registrar     5. Listar      6. Buscar
+             7. Stock bajo    8. Actualizar precio y stock
+ VENTAS      9. Registrar    10. Listar     11. Ver detalle
+ REPORTES   12. Inventario   13. Más vendidos
+             0. Salir
+Elige una opción: 9
+DNI del cliente: 45678912
+Cliente: Carlos Mendoza
+#1 | Arroz integral 1kg       | S/     6.50 | precio final S/     6.50 | stock  50 | NORMAL
+#2 | Aceite de oliva 500ml    | S/    28.90 | precio final S/    28.90 | stock  20 | NORMAL
+#3 | Leche deslactosada 1L    | S/     5.20 | precio final S/     3.64 | stock  40 | PERECIBLE (vence 2026-12-21)
+#4 | Yogurt natural 1L        | S/     7.80 | precio final S/     7.80 | stock  30 | PERECIBLE (vence 2027-01-05)
+ID del producto: 3
+Cantidad: 2
+Producto agregado.
+¿Agregar otro producto? (S/N): S
+#1 | Arroz integral 1kg       | S/     6.50 | precio final S/     6.50 | stock  50 | NORMAL
+#2 | Aceite de oliva 500ml    | S/    28.90 | precio final S/    28.90 | stock  20 | NORMAL
+#3 | Leche deslactosada 1L    | S/     5.20 | precio final S/     3.64 | stock  40 | PERECIBLE (vence 2026-12-21)
+#4 | Yogurt natural 1L        | S/     7.80 | precio final S/     7.80 | stock  30 | PERECIBLE (vence 2027-01-05)
+ID del producto: 1
+Cantidad: 3
+Producto agregado.
+¿Agregar otro producto? (S/N): N
+
+========== RESUMEN DE VENTA ==========
+Leche deslactosada 1L    x  2  S/     7.28
+Arroz integral 1kg       x  3  S/    19.50
+Subtotal:  S/     26.78
+IGV (18%): S/      4.82
+TOTAL:     S/     31.60
+¿Confirmar venta? (S/N): S
+Venta #1 registrada y stock actualizado.
+
+========== SISTEMA DE VENTAS (ISIL - POO) ==========
+ CLIENTES    1. Registrar     2. Listar      3. Buscar
+ PRODUCTOS   4. Registrar     5. Listar      6. Buscar
+             7. Stock bajo    8. Actualizar precio y stock
+ VENTAS      9. Registrar    10. Listar     11. Ver detalle
+ REPORTES   12. Inventario   13. Más vendidos
+             0. Salir
+Elige una opción: 10
+Venta #1 | 2026-12-16 | Carlos Mendoza       | Subtotal S/    26.78 | IGV S/    4.82 | TOTAL S/    31.60
+
+========== SISTEMA DE VENTAS (ISIL - POO) ==========
+ CLIENTES    1. Registrar     2. Listar      3. Buscar
+ PRODUCTOS   4. Registrar     5. Listar      6. Buscar
+             7. Stock bajo    8. Actualizar precio y stock
+ VENTAS      9. Registrar    10. Listar     11. Ver detalle
+ REPORTES   12. Inventario   13. Más vendidos
+             0. Salir
+Elige una opción: 11
+Número de venta: 1
+Leche deslactosada 1L    x  2  P.U. S/     3.64  Subtotal S/     7.28
+Arroz integral 1kg       x  3  P.U. S/     6.50  Subtotal S/    19.50
+
+========== SISTEMA DE VENTAS (ISIL - POO) ==========
+ CLIENTES    1. Registrar     2. Listar      3. Buscar
+ PRODUCTOS   4. Registrar     5. Listar      6. Buscar
+             7. Stock bajo    8. Actualizar precio y stock
+ VENTAS      9. Registrar    10. Listar     11. Ver detalle
+ REPORTES   12. Inventario   13. Más vendidos
+             0. Salir
+Elige una opción: 12
+
+========== REPORTE DE INVENTARIO ==========
+Total de productos: 4 (perecibles: 2)
+Más caro:   Aceite de oliva 500ml - S/ 28.90
+Más barato: Leche deslactosada 1L - S/ 5.20
+Diferencia de precio: S/ 23.70
+Valor del inventario (con descuentos): S/ 1255.82
+Producto sugerido del día (aleatorio): Yogurt natural 1L
+
+========== SISTEMA DE VENTAS (ISIL - POO) ==========
+ CLIENTES    1. Registrar     2. Listar      3. Buscar
+ PRODUCTOS   4. Registrar     5. Listar      6. Buscar
+             7. Stock bajo    8. Actualizar precio y stock
+ VENTAS      9. Registrar    10. Listar     11. Ver detalle
+ REPORTES   12. Inventario   13. Más vendidos
+             0. Salir
+Elige una opción: 13
+
+========== PRODUCTOS MÁS VENDIDOS ==========
+ 1. Arroz integral 1kg          3 unidades
+ 2. Leche deslactosada 1L       2 unidades
+
+========== SISTEMA DE VENTAS (ISIL - POO) ==========
+ CLIENTES    1. Registrar     2. Listar      3. Buscar
+ PRODUCTOS   4. Registrar     5. Listar      6. Buscar
+             7. Stock bajo    8. Actualizar precio y stock
+ VENTAS      9. Registrar    10. Listar     11. Ver detalle
+ REPORTES   12. Inventario   13. Más vendidos
+             0. Salir
+Elige una opción: 0
+Hasta pronto.
