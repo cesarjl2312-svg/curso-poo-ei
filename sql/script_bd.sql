@@ -2,6 +2,7 @@
    Sistema de Ventas POO - ISIL
    Script de base de datos para Microsoft SQL Server (SSMS)
    Ejecutar completo en SQL Server Management Studio.
+   ATENCION: borra y vuelve a crear las tablas (reinicia los datos).
    ============================================================ */
 IF DB_ID('VentasISIL') IS NULL
     CREATE DATABASE VentasISIL;
@@ -19,17 +20,19 @@ GO
 CREATE TABLE Cliente (
     id       INT IDENTITY(1,1) PRIMARY KEY,
     dni      CHAR(8)       NOT NULL UNIQUE,
-    nombre   VARCHAR(100)  NOT NULL,
-    email    VARCHAR(100)  NOT NULL
+    nombre   NVARCHAR(100)  NOT NULL,
+    email    NVARCHAR(100)  NOT NULL
 );
 
 CREATE TABLE Producto (
     id               INT IDENTITY(1,1) PRIMARY KEY,
-    nombre           VARCHAR(100)  NOT NULL,
+    nombre           NVARCHAR(100)  NOT NULL,
     precio           DECIMAL(10,2) NOT NULL CHECK (precio > 0),
     stock            INT           NOT NULL CHECK (stock >= 0),
     tipo             VARCHAR(10)   NOT NULL CHECK (tipo IN ('NORMAL','PERECIBLE')),
-    fechaVencimiento DATE          NULL
+    fechaVencimiento DATE          NULL,
+    CONSTRAINT CK_Producto_Vencimiento
+        CHECK (tipo = 'NORMAL' OR fechaVencimiento IS NOT NULL)
 );
 
 CREATE TABLE Venta (

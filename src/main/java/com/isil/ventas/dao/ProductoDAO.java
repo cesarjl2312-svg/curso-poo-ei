@@ -55,6 +55,18 @@ public class ProductoDAO {
         return null;
     }
 
+    /** Actualiza precio y stock de un producto. */
+    public void actualizar(Producto p) throws SQLException {
+        String sql = "UPDATE Producto SET precio = ?, stock = ? WHERE id = ?";
+        try (Connection cn = Conexion.getConnection();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+            ps.setDouble(1, p.getPrecio());
+            ps.setInt(2, p.getStock());
+            ps.setInt(3, p.getId());
+            ps.executeUpdate();
+        }
+    }
+
     public void insertar(Producto p) throws SQLException {
         String sql = "INSERT INTO Producto (nombre, precio, stock, tipo, fechaVencimiento) VALUES (?, ?, ?, ?, ?)";
         try (Connection cn = Conexion.getConnection();

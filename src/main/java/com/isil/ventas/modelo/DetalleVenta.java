@@ -16,6 +16,10 @@ public class DetalleVenta {
     public Producto getProducto() { return producto; }
     public int getCantidad() { return cantidad; }
 
+    public void sumarCantidad(int extra) {
+        cantidad += extra;
+    }
+
     public double getPrecioUnitario() {
         return producto.precioFinal();   // POLIMORFISMO: llama a la versión según el tipo real
     }

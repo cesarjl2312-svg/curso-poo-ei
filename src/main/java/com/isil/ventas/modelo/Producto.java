@@ -37,6 +37,11 @@ public class Producto implements Descontable {
         return Calculos.redondear(precio - calcularDescuento());
     }
 
+    /** Regla de negocio: solo se vende si hay stock. Las subclases pueden exigir más. */
+    public boolean sePuedeVender() {
+        return stock > 0;
+    }
+
     /** Descripción del tipo de producto; se sobrescribe en subclases. */
     public String tipo() {
         return "NORMAL";

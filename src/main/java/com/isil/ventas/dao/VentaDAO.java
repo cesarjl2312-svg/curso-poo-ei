@@ -10,7 +10,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /** Acceso a datos de Venta y DetalleVenta. El registro se hace en una TRANSACCIÓN. */
 public class VentaDAO {
@@ -83,5 +85,40 @@ public class VentaDAO {
             }
         }
         return lineas;
+    }
+
+    /** Líneas de una venta: producto, cantidad, precio unitario y subtotal. */
+    public List<String> listarDetalle(int idVenta) throws SQLException {
+        List<String> lineas = new ArrayList<>();
+        String sql = "SELECT p.nombre, d.cantidad, d.precioUnit, d.subtotal "
+                + "FROM DetalleVenta d INNER JOIN Producto p ON p.id = d.idProducto "
+                + "WHERE d.idVenta = ? ORDER BY d.id";
+        try (Connection cn = Conexion.getConnection();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+            ps.setInt(1, idVenta);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    lineas.add(String.format("%-24s x%3d  P.U. S/ %8.2f  Subtotal S/ %8.2f",
+                            rs.getString("nombre"), rs.getInt("cantidad"),
+                            rs.getDouble("precioUnit"), rs.getDouble("subtotal")));
+                }
+            }
+        }
+        return lineas;
+    }
+
+    /** Suma las unidades vendidas de cada producto en un HashMap. */
+    public Map<String, Integer> unidadesPorProducto() throws SQLException {
+        Map<String, Integer> unidades = new HashMap<>();
+        String sql = "SELECT p.nombre, d.cantidad "
+                + "FROM DetalleVenta d INNER JOIN Producto p ON p.id = d.idProducto";
+        try (Connection cn = Conexion.getConnection();
+             PreparedStatement ps = cn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                unidades.merge(rs.getString("nombre"), rs.getInt("cantidad"), Integer::sum);
+            }
+        }
+        return unidades;
     }
 }

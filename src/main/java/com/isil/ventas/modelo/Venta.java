@@ -19,8 +19,25 @@ public class Venta {
         this.fecha = LocalDate.now();
     }
 
-    public void agregarDetalle(DetalleVenta d) {
-        detalles.add(d);
+    /** Agrega una línea; si el producto ya está en la venta, suma la cantidad. */
+    public void agregarDetalle(DetalleVenta nuevo) {
+        for (DetalleVenta d : detalles) {
+            if (d.getProducto().getId() == nuevo.getProducto().getId()) {
+                d.sumarCantidad(nuevo.getCantidad());
+                return;
+            }
+        }
+        detalles.add(nuevo);
+    }
+
+    /** Unidades de un producto que ya están en esta venta. */
+    public int cantidadDe(int idProducto) {
+        for (DetalleVenta d : detalles) {
+            if (d.getProducto().getId() == idProducto) {
+                return d.getCantidad();
+            }
+        }
+        return 0;
     }
 
     public double subtotal() {

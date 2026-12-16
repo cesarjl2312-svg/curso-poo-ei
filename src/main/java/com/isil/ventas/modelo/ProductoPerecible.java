@@ -45,8 +45,15 @@ public class ProductoPerecible extends Producto {
         return diasParaVencer() <= 0;
     }
 
+    // SOBRESCRITURA: además de tener stock, no debe estar vencido
+    @Override
+    public boolean sePuedeVender() {
+        return super.sePuedeVender() && !estaVencido();
+    }
+
     @Override
     public String tipo() {
-        return "PERECIBLE (vence " + fechaVencimiento + ")";
+        String estado = estaVencido() ? "VENCIDO " : "vence ";
+        return "PERECIBLE (" + estado + fechaVencimiento + ")";
     }
 }

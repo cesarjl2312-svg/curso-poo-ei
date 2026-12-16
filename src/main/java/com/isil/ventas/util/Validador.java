@@ -23,11 +23,16 @@ public class Validador {
         if (email == null) return false;
         String e = email.trim();
         int arroba = e.indexOf("@");
-        return arroba > 0 && e.indexOf(".", arroba) > arroba + 1 && !e.endsWith(".") && !e.contains(" ");
+        return e.length() <= 100 && arroba > 0 && e.indexOf("@", arroba + 1) < 0 && e.indexOf(".", arroba) > arroba + 1 && !e.endsWith(".") && !e.contains(" ");
     }
 
     public static boolean nombreValido(String nombre) {
-        return nombre != null && nombre.trim().length() >= 3;
+        return nombre != null && nombre.trim().length() >= 3 && nombre.trim().length() <= 100;
+    }
+
+    /** El precio debe ser positivo y caber en DECIMAL(10,2). */
+    public static boolean precioValido(double precio) {
+        return precio >= 0.01 && precio <= 99_999_999.99;
     }
 
     /** Convierte "ana maría torres" en "Ana María Torres". */
