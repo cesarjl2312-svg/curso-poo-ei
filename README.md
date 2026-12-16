@@ -1,121 +1,152 @@
-# Sistema de Ventas - Evaluación Integral Final de POO
+# Sistema de Ventas POO
+
+Evaluación Integral Final de Programación Orientada a Objetos, ISIL.
+
+## Video de exposición
+**YouTube:** PEGAR_AQUI_EL_ENLACE_DEL_VIDEO (exposición del equipo con cámaras encendidas)
 
 ## Datos del curso
-- **Institución:** ISIL
-- **Curso:** Programación Orientada a Objetos (código 3663)
-- **Docente:** Wilder Julio Espinoza Bravo
-- **Fecha:** 15/12/2026
+| | |
+|---|---|
+| Institución | ISIL |
+| Curso | Programación Orientada a Objetos (código 3663) |
+| Docente | Wilder Julio Espinoza Bravo |
+| Fecha | 15/12/2026 |
 
 ## Integrantes
 - Ángel Fernando Reyes Moreno
 - César Augusto Maguiña Robles
 
 ## Propósito
-Aplicación de consola en Java para gestionar **clientes, productos y ventas** de un comercio.
-Integra los temas del curso: clases y objetos, estructuras de control, `Math` y `String`,
-colecciones, herencia, clase abstracta, interfaz, encapsulamiento, polimorfismo y persistencia con **JDBC** sobre **SQL Server**.
+Un comercio pequeño necesita controlar sus clientes, su inventario y sus ventas, y no vender productos
+vencidos ni sin stock. Esta aplicación de consola en Java resuelve ese caso y guarda la información en
+**SQL Server** mediante **JDBC**.
+
+## Funcionalidades
+| Módulo | Opciones |
+|---|---|
+| Clientes | Registrar (DNI único), listar ordenados, buscar por nombre o DNI |
+| Productos | Registrar normal o perecible, listar por nombre o precio, buscar, stock bajo, actualizar precio y stock |
+| Ventas | Registrar con carrito e IGV (18 %), listar, ver detalle |
+| Reportes | Resumen del inventario y ranking de productos más vendidos |
+
+## Reglas de negocio
+- Un producto perecible tiene **30 %** de descuento si vence en 7 días o menos y **15 %** si vence en 15 días o menos.
+- Un producto vencido o sin stock no se puede vender.
+- No se puede vender más que el stock disponible, contando lo que ya está en el carrito.
+- La venta se guarda en una **transacción**: se registra todo o no se registra nada.
 
 ## Tecnologías
-- Java 17 o superior
-- Maven (gestión de dependencias)
-- Microsoft SQL Server + SQL Server Management Studio (SSMS)
-- Driver `mssql-jdbc`
-- IntelliJ IDEA 2026.2.3
+Java 17 · Maven (con Maven Wrapper) · Microsoft SQL Server · JDBC (`mssql-jdbc`) · JUnit 5 · Git y GitHub
+
+## Diagrama de clases
+```mermaid
+classDiagram
+    class Persona {
+        <<abstract>>
+        -int id
+        -String nombre
+        -String email
+        +tipo()* String
+    }
+    class Cliente {
+        -String dni
+    }
+    class Descontable {
+        <<interface>>
+        +calcularDescuento() double
+    }
+    class Producto {
+        -String nombre
+        -double precio
+        -int stock
+        +precioFinal() double
+        +sePuedeVender() boolean
+    }
+    class ProductoPerecible {
+        -LocalDate fechaVencimiento
+        +calcularDescuento() double
+        +sePuedeVender() boolean
+    }
+    class Venta {
+        -LocalDate fecha
+        +agregarDetalle(d)
+        +total() double
+    }
+    class DetalleVenta {
+        -int cantidad
+        +getSubtotal() double
+    }
+    Persona <|-- Cliente
+    Descontable <|.. Producto
+    Producto <|-- ProductoPerecible
+    Cliente "1" <-- "*" Venta
+    Venta "1" *-- "*" DetalleVenta
+    DetalleVenta --> Producto
+```
 
 ## Estructura del proyecto
 ```
-SistemaVentasPOO
-├── pom.xml
-├── sql/script_bd.sql                      <- crea la base de datos VentasISIL
-└── src/main/java/com/isil/ventas
-    ├── Main.java                          <- menú de consola (punto de entrada)
-    ├── modelo
-    │   ├── Persona.java                   <- clase abstracta (encapsulamiento)
-    │   ├── Cliente.java                   <- herencia (extends Persona, super())
-    │   ├── Descontable.java               <- interfaz
-    │   ├── Producto.java                  <- implementa Descontable
-    │   ├── ProductoPerecible.java         <- herencia + sobrescritura (polimorfismo)
-    │   ├── DetalleVenta.java
-    │   └── Venta.java                     <- relación Cliente + lista de detalles
-    ├── dao                                <- persistencia JDBC
-    │   ├── Conexion.java
-    │   ├── ClienteDAO.java
-    │   ├── ProductoDAO.java
-    │   └── VentaDAO.java                  <- transacción commit/rollback
-    └── util
-        ├── Calculos.java                  <- clase Math
-        └── Validador.java                 <- clase String
+├── pom.xml, mvnw.cmd          Maven (no hace falta instalarlo)
+├── ejecutar.ps1               ejecutar, crear la BD, probar y generar evidencia
+├── db.properties.example      plantilla de la configuración de conexión
+├── sql/script_bd.sql          crea la base VentasISIL con datos de ejemplo
+├── docs/                      entradas de la demostración y evidencias
+└── src
+    ├── main/java/com/isil/ventas
+    │   ├── Main.java          punto de entrada y menú
+    │   ├── vista              entrada y salida por consola
+    │   ├── modelo             clases del negocio
+    │   ├── dao                persistencia con JDBC
+    │   └── util               cálculos (Math) y validaciones (String)
+    └── test/java              pruebas unitarias
 ```
 
 ## Cómo cumple la consigna
 | Requisito | Dónde se aplica |
 |---|---|
 | Clases, atributos, constructores, métodos | Paquete `modelo` (constructores parametrizados y sobrecargados) |
-| Estructuras selectivas y repetitivas | `if/else`, `switch`, `do-while`, `while`, `for each` en `Main`, `ProductoPerecible`, `Venta` |
+| Estructuras selectivas y repetitivas | `if/else`, `switch`, `do-while`, `while`, `for` en `Main`, `vista` y `modelo` |
 | Métodos de `Math` | `Calculos`: `round`, `abs`, `random`, `floor` |
 | Métodos de `String` | `Validador`: `length`, `trim`, `substring`, `toUpperCase`, `toLowerCase`, `indexOf`, `contains`, `split`, `toCharArray` |
-| Colecciones | `ArrayList`, `HashSet` (DNI únicos), `Collections.sort/max/min`, `Iterator.remove()`, `Comparator` |
-| Herencia, clase abstracta, interfaz | `Persona` (abstracta) -> `Cliente`; `Descontable` -> `Producto` -> `ProductoPerecible` |
-| Encapsulamiento | Atributos `private` con getters/setters |
-| Sobrescritura / polimorfismo | `calcularDescuento()`, `tipo()` y `toString()` según el tipo real del producto |
-| Persistencia JDBC | Paquete `dao` con `PreparedStatement` y transacciones |
-| Interfaz | Consola con menú de 9 opciones |
-
-## Requisitos previos
-- JDK 17 o superior instalado.
-- Microsoft SQL Server (Developer o Express) y SQL Server Management Studio (SSMS).
-- IntelliJ IDEA con conexión a internet (Maven descarga el driver JDBC la primera vez).
+| Colecciones | `ArrayList`, `HashSet`, `HashMap`, `Iterator.remove()`, `Comparator`, `Collections.max/min` |
+| Herencia, clase abstracta, interfaz | `Persona` → `Cliente`; `Descontable` → `Producto` → `ProductoPerecible` |
+| Encapsulamiento | Atributos `private` con métodos de acceso |
+| Sobrescritura y polimorfismo | `calcularDescuento()`, `sePuedeVender()`, `tipo()` |
+| Persistencia | Paquete `dao` con `PreparedStatement` y transacciones |
+| Interfaz | Consola con menú por módulos |
 
 ## Instrucciones de ejecución
 
-### Paso 1. Configurar SQL Server (una sola vez)
-Si al ejecutar aparece el error *"No se pudo realizar la conexión TCP/IP al host localhost, puerto 1433 ... Connection refused"*,
-SQL Server no está aceptando conexiones TCP. Se soluciona así:
+### Requisitos
+- JDK 17 o superior.
+- Microsoft SQL Server (Developer o Express). `sqlcmd` o SSMS para crear la base.
+- Internet la primera vez (se descargan Maven y las dependencias).
 
-**1.1. Abrir SQL Server Configuration Manager.**
-Buscarlo en el menú Inicio de Windows. Si no aparece, presionar `Win + R`, escribir `SQLServerManager16.msc` y Enter
-(el número cambia según la versión: `15` para SQL Server 2019, `16` para SQL Server 2022).
+### Opción A: PowerShell (recomendada)
+```powershell
+git clone https://github.com/cesarjl2312-svg/curso-poo-ei.git
+cd curso-poo-ei
+powershell -ExecutionPolicy Bypass -File .\ejecutar.ps1 -Clave "TU_CLAVE" -CrearBD
+```
+`-CrearBD` borra y vuelve a crear las tablas. Para las siguientes ejecuciones se quita ese parámetro.
+Si usas una instancia Express, fija su puerto TCP en 1433 (ver abajo).
 
-**1.2. Activar TCP/IP.**
-- Ir a *SQL Server Network Configuration > Protocols for ...* (puede decir `MSSQLSERVER` o `SQLEXPRESS`).
-- Clic derecho en **TCP/IP** y elegir **Enable**.
+### Opción B: IntelliJ IDEA
+1. Ejecutar `sql/script_bd.sql` en SSMS (F5).
+2. Copiar `db.properties.example` como `db.properties` y escribir la clave.
+3. Abrir la carpeta del proyecto, cargar Maven y ejecutar `Main`.
 
-**1.3. Fijar el puerto 1433.**
-- Doble clic en **TCP/IP**, pestaña **IP Addresses**.
-- Bajar hasta la sección **IPAll**.
-- Dejar **TCP Dynamic Ports** vacío.
-- En **TCP Port** escribir `1433`.
-- Aceptar.
+### Pruebas y evidencia
+```powershell
+powershell -ExecutionPolicy Bypass -File .\ejecutar.ps1 -Clave "TU_CLAVE" -Pruebas
+powershell -ExecutionPolicy Bypass -File .\ejecutar.ps1 -Clave "TU_CLAVE" -CrearBD -Evidencia
+```
+El segundo comando recorre el menú y guarda la salida real en
+[`docs/evidencias/ejecucion.txt`](docs/evidencias/ejecucion.txt).
 
-**1.4. Reiniciar el servicio.**
-En *SQL Server Services*, clic derecho en *SQL Server (...)* y elegir **Restart**.
-
-**1.5. Verificar la autenticación y el usuario `sa`.**
-- En SSMS, clic derecho sobre el nombre del servidor > **Properties** > **Security**, y marcar
-  **SQL Server and Windows Authentication mode**. Aceptar y reiniciar el servicio otra vez.
-- En el Explorador de objetos: *(servidor) > Security > Logins > sa* (doble clic).
-  - Página **General**: elegir *SQL Server authentication* y escribir una clave.
-  - Página **Status** (lista "Select a page" a la izquierda): *Permission to connect* = **Grant** y *Login* = **Enabled**.
-
-### Paso 2. Crear la base de datos
-Abrir `sql/script_bd.sql` en SSMS y ejecutarlo completo con F5 (crea la base `VentasISIL`, las tablas y datos de ejemplo).
-
-### Paso 3. Configurar las credenciales
-El usuario y la clave por defecto están en `src/main/java/com/isil/ventas/dao/Conexion.java` (`sa` / `TuClave123`).
-Cambiar la clave por la propia.
-
-### Paso 4. Abrir y ejecutar en IntelliJ IDEA
-1. *File > Open* y seleccionar la carpeta del proyecto (detecta `pom.xml`). Elegir **Trust Project**.
-2. Clic en **Load Maven Project** y esperar a que termine la descarga del driver.
-3. Si lo pide, configurar un JDK 17 o superior (*Setup SDK*).
-4. Abrir `src/main/java/com/isil/ventas/Main.java` y presionar el triángulo verde junto a `main` > **Run 'Main.main()'**.
-5. Usar el menú en la consola escribiendo el número de la opción.
-
-## Flujo de uso sugerido
-1. Opción 4: ver productos de ejemplo.
-2. Opción 1: registrar un cliente.
-3. Opción 7: registrar una venta (se calcula subtotal, IGV 18 % y total; el stock se descuenta).
-4. Opciones 8 y 9: ver ventas y reporte.
-
-## Video de exposición
-YouTube: **PEGAR_AQUI_EL_ENLACE_DEL_VIDEO** (exposición con cámaras encendidas)
+### Si aparece "Connection refused" en el puerto 1433
+1. Abrir **SQL Server Configuration Manager** (`Win + R`, `SQLServerManager16.msc`; 15 para SQL Server 2019).
+2. En *Protocols*, habilitar **TCP/IP**; en *IP Addresses > IPAll*, dejar vacío *TCP Dynamic Ports* y poner `1433` en *TCP Port*.
+3. Reiniciar el servicio de SQL Server.
+4. En SSMS, activar *SQL Server and Windows Authentication mode* y habilitar el usuario `sa` con su clave.
