@@ -1,0 +1,4 @@
+# Copia este archivo como db.properties y coloca tu clave. db.properties no se sube a GitHub.
+db.url=jdbc:sqlserver://localhost:1433;databaseName=VentasISIL;encrypt=true;trustServerCertificate=true
+db.user=sa
+db.password=PON_AQUI_TU_CLAVE
