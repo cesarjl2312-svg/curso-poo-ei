@@ -3,7 +3,7 @@
 Evaluación Integral Final de Programación Orientada a Objetos, ISIL.
 
 ## Video de exposición
-**YouTube:** PEGAR_AQUI_EL_ENLACE_DEL_VIDEO (exposición del equipo con cámaras encendidas)
+**YouTube:** <https://drive.google.com/file/d/1CyFKo2tXbQd2frXqt-fhXazdGeGFqG7Q/view?usp=sharing>
 
 ## Datos del curso
 | | |
